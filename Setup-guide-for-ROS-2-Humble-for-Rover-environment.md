@@ -1,0 +1,101 @@
+# Welcome to the Rover-2025 Wiki!
+
+## 1. Install Ubuntu 22.04 (Jammy Jellyfish)
+
+Download Ubuntu 22.04 image from [here](https://releases.ubuntu.com/jammy/).
+
+Several options are available for installing Ubuntu:
+
+- **[VirtualBox](https://www.virtualbox.org/):**  
+  Slow but open-source and easy to install.
+
+- **[VMWare](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion):**  
+  Requires creating a Broadcom account to download; marginally better than VirtualBox.
+
+- **[WSL](https://learn.microsoft.com/en-us/windows/wsl/install):** (Best imo!!!!!!)  
+  Fast but might have graphics compatibility issues with Gazebo.
+
+- **[Dual-boot](https://www.linuxtechi.com/dual-boot-ubuntu-22-04-and-windows-11/):**  
+  More steps involved, but it offers the best performance.
+
+## 2. Install ROS 2 Humble
+
+Follow the official ROS 2 Humble installation guide available [here](https://docs.ros.org/en/humble/Installation.html).
+
+### Install Required ROS 2 Packages
+
+Use the following command to install necessary packages
+```bash
+sudo apt install ros-humble-ros-ign* ros-humble-ros-gz* ros-humble-xacro \
+ros-humble-joint-state-publisher ros-humble-joint-state-publisher-gui \
+ros-humble-gazebo-ros-pkgs ros-humble-gazebo-msgs ros-humble-gazebo-plugins \
+ros-humble-ros-ign-bridge ros-humble-teleop-twist-keyboard ros-humble-ros2topic
+```
+
+Useful for your `.bashrc`. Use with caution.
+```bash
+alias sros='source /opt/ros/humble/setup.bash && [ -f install/setup.bash ] && source install/setup.bash'
+sros
+alias kros='sudo pkill -f ros2; sudo pkill -f rviz; sudo pkill -f gazebo; sudo pkill -f gzserver; sudo pkill -f gzclient; sudo pkill -f ign; sudo pkill -f python3; sudo pkill -f rclpy; sudo pkill -f rosbridge'
+
+# Optional: Set DISPLAY variable to use the default network interface
+# export DISPLAY=$(ip route list default | awk '{print $3}'):0
+
+# Optional: Set the default adapter to NVIDIA for D3D12
+# export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+
+# Set DISPLAY to use the local X server
+export DISPLAY=:0
+
+# Enable software rendering for OpenGL
+export LIBGL_ALWAYS_SOFTWARE=1
+
+# Control whether OpenGL uses indirect rendering
+# export LIBGL_ALWAYS_INDIRECT=1
+export LIBGL_ALWAYS_INDIRECT=0
+```
+
+## 3. Rover code 
+```bash
+mkdir -p ~/rover25_ws
+cd ~/rover25_ws
+```
+
+```bash
+git clone https://github.com/mcgill-robotics/rover-2025.git src
+```
+
+or if you are already in the McGill Robotics GitHub organization
+
+```bash
+git clone git@github.com:mcgill-robotics/rover-2025.git src
+```
+
+Then
+```bash
+cd ~/rover25_ws
+colcon build
+```
+
+Test rviz
+```bash
+cd ~/rover25_ws
+sros
+ros2 launch rover_system rover_gz_sim.launch.py 
+```
+![image](https://github.com/user-attachments/assets/0ae5bf5f-a6cb-4fa9-8c6b-bc7662ccd6fe)
+
+
+
+Test gazebo sim
+```bash
+cd ~/rover25_ws
+sros
+ros2 launch rover_system rover_gz_sim.launch.py 
+```
+
+By the way, `sros` is `source /opt/ros/humble/setup.bash && [ -f install/setup.bash ] && source install/setup.bash`.
+
+## 4. MoveIt2 setup for arm kinematics (TODO)
+
+https://moveit.picknik.ai/humble/doc/tutorials/getting_started/getting_started.html
