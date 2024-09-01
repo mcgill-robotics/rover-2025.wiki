@@ -32,7 +32,7 @@ ros-humble-gazebo-ros-pkgs ros-humble-gazebo-msgs ros-humble-gazebo-plugins \
 ros-humble-ros-ign-bridge ros-humble-teleop-twist-keyboard ros-humble-ros2topic
 ```
 
-Useful for your `.bashrc`. Use with caution.
+Useful for your `.bashrc`. Use with caution. Put the following lines in `~/.bashrc`, don't run these line directly.
 ```bash
 alias sros='source /opt/ros/humble/setup.bash && [ -f install/setup.bash ] && source install/setup.bash'
 sros
