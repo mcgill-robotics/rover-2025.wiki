@@ -37,7 +37,10 @@ Useful for your `.bashrc`. Use with caution.
 alias sros='source /opt/ros/humble/setup.bash && [ -f install/setup.bash ] && source install/setup.bash'
 sros
 alias kros='sudo pkill -f ros2; sudo pkill -f rviz; sudo pkill -f gazebo; sudo pkill -f gzserver; sudo pkill -f gzclient; sudo pkill -f ign; sudo pkill -f python3; sudo pkill -f rclpy; sudo pkill -f rosbridge'
+```
 
+Useful for WSL:
+```bash
 # Optional: Set DISPLAY variable to use the default network interface
 # export DISPLAY=$(ip route list default | awk '{print $3}'):0
 
