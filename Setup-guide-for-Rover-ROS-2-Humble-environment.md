@@ -18,9 +18,17 @@ Several options are available for installing Ubuntu:
 - **[Dual-boot](https://www.linuxtechi.com/dual-boot-ubuntu-22-04-and-windows-11/):**  
   More steps involved, but it offers the best performance.
 
-## 2. Install ROS 2 Humble
+## 2. Install ROS 2 Humble and Colcon
 
-Follow the official ROS 2 Humble installation guide available [here](https://docs.ros.org/en/humble/Installation.html).
+ROS 2 Humble installation guide available [here](https://docs.ros.org/en/humble/Installation.html).
+
+Colcon installation guide available [here](https://colcon.readthedocs.io/en/released/user/installation.html).
+
+Colcon mixin repository https://github.com/colcon/colcon-mixin-repository.
+```bash
+colcon mixin add default https://raw.githubusercontent.com/colcon/colcon-mixin-repository/master/index.yaml
+colcon mixin update default
+```
 
 ### Install Required ROS 2 Packages
 
