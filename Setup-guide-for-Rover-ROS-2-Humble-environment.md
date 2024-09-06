@@ -7,10 +7,10 @@ Download Ubuntu 22.04 image from [here](https://releases.ubuntu.com/jammy/).
 Several options are available for installing Ubuntu:
 
 - **[VirtualBox](https://www.virtualbox.org/):**  
-  Slow but open-source and easy to install.
+  Slow but open-source and easy to install. Does not support Mac with Arm processors.
 
 - **[VMWare](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion):**  
-  Requires creating a Broadcom account to download; marginally better than VirtualBox.
+  Requires creating a Broadcom account to download; marginally better than VirtualBox. VMWare Fusion supports Mac.
 
 - **[WSL](https://learn.microsoft.com/en-us/windows/wsl/install):** (Best imo!!!!!!)  
   Fast but might have graphics compatibility issues with Gazebo.
