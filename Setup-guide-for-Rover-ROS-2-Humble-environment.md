@@ -109,7 +109,7 @@ ros2 launch sim rover_gz_sim.launch.py
 If the simulation crashes, try:
 ```bash
 echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
-export LIBGL_ALWAYS_SOFTWARE=1
+source ~/.bashrc
 ```
 
 
