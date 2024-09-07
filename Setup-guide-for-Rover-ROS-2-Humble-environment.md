@@ -106,6 +106,12 @@ ros2 launch sim rover_gz_sim.launch.py
 ```
 ![image](https://github.com/user-attachments/assets/86387489-1e86-4a0a-96e5-f9df55cb7ee2)
 
+If the simulation crashes, try:
+```bash
+echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
+export LIBGL_ALWAYS_SOFTWARE=1
+```
+
 
 By the way, `sros` is `source /opt/ros/humble/setup.bash && [ -f install/setup.bash ] && source install/setup.bash`.
 
