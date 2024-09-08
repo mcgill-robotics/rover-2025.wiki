@@ -36,8 +36,8 @@ Use the following command to install necessary packages
 ```bash
 sudo apt install ros-humble-ros-ign* ros-humble-ros-gz* ros-humble-xacro \
 ros-humble-joint-state-publisher ros-humble-joint-state-publisher-gui \
-ros-humble-gazebo-ros-pkgs ros-humble-gazebo-msgs ros-humble-gazebo-plugins \
-ros-humble-ros-ign-bridge ros-humble-teleop-twist-keyboard ros-humble-ros2topic
+ros-humble-gazebo-msgs ros-humble-gazebo-plugins \
+ros-humble-teleop-twist-keyboard ros-humble-ros2topic
 ```
 
 Useful for your `.bashrc`. Use with caution. Put the following lines in `~/.bashrc`, don't run these line directly.
