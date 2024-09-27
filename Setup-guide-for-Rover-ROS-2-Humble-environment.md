@@ -112,6 +112,11 @@ echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
 source ~/.bashrc
 ```
 
+Once Gazebo launches, you can control it with this ROS node:
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:=/cmd_vel
+```
+
 
 By the way, `sros` is `source /opt/ros/humble/setup.bash && [ -f install/setup.bash ] && source install/setup.bash`.
 
