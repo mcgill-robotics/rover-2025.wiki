@@ -2,7 +2,7 @@
 
 ## 1. Install Ubuntu 22.04 (Jammy Jellyfish)
 
-Download Ubuntu 22.04 image from [here](https://releases.ubuntu.com/jammy/).
+Download Ubuntu 22.04 image from [here](https://releases.ubuntu.com/jammy/). For dual booting only.
 
 Several options are available for installing Ubuntu:
 
