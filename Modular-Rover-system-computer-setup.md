@@ -20,3 +20,6 @@ Restart networking services to apply the new configuration
 `
 sudo systemctl restart networking
 `
+
+Do the same thing for the Linux host.
+Try `ping 192.168.69.100` to see if the modular computer is found.
