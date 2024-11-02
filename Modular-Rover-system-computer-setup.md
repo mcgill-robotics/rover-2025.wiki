@@ -15,7 +15,11 @@ iface eth0 inet static
   netmask 255.255.255.0     # Subnet mask
   gateway 192.168.69.1       # Default gateway
 ```
-
+Run
+```
+sudo ip route del default via 192.168.69.1 dev eth0
+sudo ip route add default via 192.168.69.1 dev eth0 metric 1000
+```
 Restart networking services to apply the new configuration
 `
 sudo systemctl restart networking
