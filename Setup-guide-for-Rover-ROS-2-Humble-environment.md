@@ -49,21 +49,23 @@ alias kros='sudo pkill -f ros2; sudo pkill -f rviz; sudo pkill -f gazebo; sudo p
 
 Useful for WSL:
 ```bash
-# Optional: Set DISPLAY variable to use the default network interface
+# Adapter settings: AMD, Intel, NVIDIA
+export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+export MESA_NO_VULKAN=1
+export MESA_LOADER_DRIVER_OVERRIDE=iris
+
+# Display settings: 0 - WSL, 1 - Windows
+# export DISPLAY=:0
 # export DISPLAY=$(ip route list default | awk '{print $3}'):0
 
-# Optional: Set the default adapter to NVIDIA for D3D12
-# export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+# Software rendering: 0 - hardware, 1 - software
+# export LIBGL_ALWAYS_SOFTWARE=1
+unset LIBGL_ALWAYS_SOFTWARE
 
-# Set DISPLAY to use the local X server
-export DISPLAY=:0
-
-# Enable software rendering for OpenGL
-export LIBGL_ALWAYS_SOFTWARE=1
-
-# Control whether OpenGL uses indirect rendering
+# Disable indirect rendering: 0 - enable, 1 - disable
 # export LIBGL_ALWAYS_INDIRECT=1
-export LIBGL_ALWAYS_INDIRECT=0
+# export LIBGL_ALWAYS_INDIRECT=0
+
 ```
 
 ## 3. Rover code 
