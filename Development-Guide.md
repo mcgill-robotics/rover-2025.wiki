@@ -45,17 +45,17 @@ Include lots of inline comments explaining why you're doing things! For every fu
 """
 Description of function
 
-    Parameters
-    --------
-        name: type
-	Description
-        name2: type2
-	Description2
+Parameters
+--------
+    name: type
+         Description
+    name2: type2
+        Description2
 	…
 
-    Returns
-    --------
-        name: type
-            Description
-    """
+Returns
+--------
+    name: type
+        Description
+"""
 ```
