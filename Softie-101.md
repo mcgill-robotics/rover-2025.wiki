@@ -23,4 +23,5 @@ Practice filling up the debug log, and following the development procedure in th
 * If you've never used Python or need a refresher, check out [Python/OOP](https://realpython.com/python3-object-oriented-programming/) 
 * If you're planning to do sim tasks, we may end up using [Unity](https://youtu.be/f473C43s8nE?feature=shared) 
 
-**Lost?** If you can't find who you're looking for, check out the [member list](https://docs.google.com/document/d/1tCS1rWb9G4VgWH9cRqGZjmi27DqnrRyk6D8bZnsw0Y0/edit?tab=t.0)
+###Lost?
+If you can't find who you're looking for, check out the [member list](https://docs.google.com/document/d/1tCS1rWb9G4VgWH9cRqGZjmi27DqnrRyk6D8bZnsw0Y0/edit?tab=t.0)
