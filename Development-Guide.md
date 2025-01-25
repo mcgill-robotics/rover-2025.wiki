@@ -34,6 +34,7 @@ Make pull requests from task branches into their respective division branches an
 Prefix all of your commits with a message indicating what kind of commit it is
 * feat: for new features/functionality
 * fix: for bug fixes
+* test: for adding/editing test cases
 * chore: for updates that are neither features nor fixes (ex. Deleting old code, adding comments, etc)
 For more information on conventional commits, check out [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
