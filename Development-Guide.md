@@ -1,6 +1,6 @@
 # Design process
 1. Create an issue on the task board with a description defining why the task is necessary and what it depends on
-2. Create a folder in the software drive [Software](https://drive.google.com/open?id=1drBrfkqIC0-tfouLXPhceNmQ8VJ939MG) titled the name of the task with a documentation doc copied from the [Template](https://docs.google.com/document/u/0/d/11zkJKArnNYaj7eXT9vIvw1mVdN-TUqySwrQDsQXOxA4/edit)
+2. Create a folder in the [software drive](https://drive.google.com/open?id=1drBrfkqIC0-tfouLXPhceNmQ8VJ939MG) titled the name of the task with a documentation doc copied from the [template](https://docs.google.com/document/u/0/d/11zkJKArnNYaj7eXT9vIvw1mVdN-TUqySwrQDsQXOxA4/edit)
 3. Fill up the sections including any links with potential and add a summary of what that resource covers 
 4. Start working!
 5. Create a pull request and request review from division leader or SW lead
