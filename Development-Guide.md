@@ -17,10 +17,10 @@
 
 ## Branch Conventions
 Senior members manage division branches including:
-* Drive-sims
-* Arm-sims
-* Drive-control
-* Arm-control
+* drive-sims
+* arm-sims
+* drive-control
+* arm-control
 * ui
 
 General members develop on offshoot branches such as:
@@ -29,6 +29,7 @@ General members develop on offshoot branches such as:
 * drive-control-task-name
 * arm-control-task-name
 * ui-task-name
+
 Make pull requests from task branches into their respective division branches and allow senior members to make pull requests into main. Request the manager of your task branch for review of your PR.
 
 ## Conventional Commits
