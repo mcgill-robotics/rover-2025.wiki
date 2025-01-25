@@ -22,6 +22,7 @@ Senior members manage division branches including:
 * Drive-control
 * Arm-control
 * ui
+
 General members develop on offshoot branches such as:
 * arm-sims-task-name
 * drive-sims-task-name
