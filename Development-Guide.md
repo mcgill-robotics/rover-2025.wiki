@@ -41,6 +41,7 @@ For more information on conventional commits, check out [Conventional Commits](h
 
 ## Comments
 Include lots of inline comments explaining why you're doing things! For every function, include a long comment at the beginning that looks like this:
+
 """[Description of function]
 
     Parameters
