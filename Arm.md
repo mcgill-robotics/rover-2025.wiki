@@ -24,17 +24,22 @@ TL;DR we calculate the four possible arrangements of joints using cosine law and
 
 # Arm Sim
 ## Testing With the Arm Sim
-First, ensure you have pybullet 3.2.5 and numpy 1.21.5. Then, navigate to arm_sim and run:
+First, ensure you have pybullet 3.2.5 and numpy 1.21.5. Then, navigate to arm_sim and run
 ```python3 ros2_arm_sim.py```
+
 The following topics will be up and running:
-```/armBrushedCmd
+```
+/armBrushedCmd
 /armBrushedFb
 /armBrushlessCmd
 /armBrushlessFb
 /parameter_events
-/rosout```
+/rosout
+```
+
 **Cmd Topics** refer to topics where we send the messages in order to make the distinct arm joints move. I.e., the desired positions.
 **Fb Topics** reflect the current state of the arm. Subscribing to them updates our information to allow us to perform computations to achieve future positions.
+
 All the topics send/receive a Float32MultiArray msg with three entries, each corresponding to the position _in degrees_ of three distinct joints. 
 **/armBrushed** has claw state, wrist rotation, and wrist pitch in that order. Note that claw state is not a position in degrees, but rather a state/switch. When it is greater than 0, the claw closes.
 **/armBrushless* has elbow, shoulder, and waist.
