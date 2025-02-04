@@ -21,3 +21,22 @@ The arm as viewed from the top, showing the waist rotation pointing to the hand.
 Once all the angle sets are collected, they are routed into legalIKPositionPicker. Although we previously assumed all joints could rotate 360 degrees, this is not the case. This function begins with a loop that checks each angle in an angle set for whether it is physically achievable and discards the set if it is not. Typically, this leaves only one position, assuming an achievable position was possible. If it produces multiple, we choose the position that is closest to the current position, and this is the final output of the function.
 
 TL;DR we calculate the four possible arrangements of joints using cosine law and inverse tangent, then pick whichever one obeys the physical limits of the joints.
+
+# Arm Sim
+## Testing With the Arm Sim
+First, ensure you have pybullet 3.2.5 and numpy 1.21.5. Then, navigate to arm_sim and run:
+```python3 ros2_arm_sim.py```
+The following topics will be up and running:
+```/armBrushedCmd
+/armBrushedFb
+/armBrushlessCmd
+/armBrushlessFb
+/parameter_events
+/rosout```
+**Cmd Topics** refer to topics where we send the messages in order to make the distinct arm joints move. I.e., the desired positions.
+**Fb Topics** reflect the current state of the arm. Subscribing to them updates our information to allow us to perform computations to achieve future positions.
+All the topics send/receive a Float32MultiArray msg with three entries, each corresponding to the position _in degrees_ of three distinct joints. 
+**/armBrushed** has claw state, wrist rotation, and wrist pitch in that order. Note that claw state is not a position in degrees, but rather a state/switch. When it is greater than 0, the claw closes.
+**/armBrushless* has elbow, shoulder, and waist.
+
+To test your functions, publish the desired position(s) into the cmd topics. If you need to retrieve the current state of any joint, subscribe to the fb topics. Good luck!
