@@ -38,10 +38,13 @@ The following topics will be up and running:
 ```
 
 **Cmd Topics** refer to topics where we send the messages in order to make the distinct arm joints move. I.e., the desired positions.
+
 **Fb Topics** reflect the current state of the arm. Subscribing to them updates our information to allow us to perform computations to achieve future positions.
 
 All the topics send/receive a Float32MultiArray msg with three entries, each corresponding to the position _in degrees_ of three distinct joints. 
+
 **/armBrushed** has claw state, wrist rotation, and wrist pitch in that order. Note that claw state is not a position in degrees, but rather a state/switch. When it is greater than 0, the claw closes.
-**/armBrushless* has elbow, shoulder, and waist.
+
+**/armBrushless** has elbow, shoulder, and waist.
 
 To test your functions, publish the desired position(s) into the cmd topics. If you need to retrieve the current state of any joint, subscribe to the fb topics. Good luck!
