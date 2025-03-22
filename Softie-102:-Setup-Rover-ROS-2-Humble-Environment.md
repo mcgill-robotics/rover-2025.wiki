@@ -74,7 +74,7 @@ Creating the Rover Work Space Directory.
 mkdir -p ~/rover25_ws #creating the rover25_ws directory at the home directory of the current user
 cd ~/rover25_ws #entering the rover25_ws directory we have just created.
 ```
-
+Making a copy of the Rover Software Directory at rover25_ws directory we just created
 ```bash
 git clone https://github.com/mcgill-robotics/rover-2025.git src
 ```
