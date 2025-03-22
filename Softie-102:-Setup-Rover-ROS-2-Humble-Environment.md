@@ -69,7 +69,7 @@ unset LIBGL_ALWAYS_SOFTWARE
 ```
 
 ## 3. Rover code 
-Creating the Rover Work Space Directory.
+Creating the Rover Work Space Directory
 ```bash
 mkdir -p ~/rover25_ws #creating the rover25_ws directory at the home directory of the current user
 cd ~/rover25_ws #entering the rover25_ws directory we have just created.
