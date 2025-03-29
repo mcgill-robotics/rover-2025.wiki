@@ -22,6 +22,12 @@ Once all the angle sets are collected, they are routed into legalIKPositionPicke
 
 TL;DR we calculate the four possible arrangements of joints using cosine law and inverse tangent, then pick whichever one obeys the physical limits of the joints.
 
+## Arm up/down tilt
+The upDownTilt uses inverse kinematics to compute new angles in radians for the joints [waist, shoulder, elbow, wrist, hand] after tilting the claw up or down, but maintaining the same position in space at the base of the claw. It takes in as input joystick_input, normalized between -1 and 1 where negative inputs move down and positive inputs move up, and the current angles cur_angles as a list in radians. 
+
+This function first computes the transformation matrix associated to the current angles using the arm_kinematics.forwardKinematics function. It then converts it into a list of the current position in the form [x, y, z, X, Y, Z] using arm_kinematics.Mat2Pose. Since we want to maintain the x,y,z position, we use arm_kinematics.inverseKinematics and pass in the current position with its Y value (pitch) modified by the amount we want to tilt, determined by the joystick input and a speed modifier, and this should give us the new joint angles. If inverseKinematics determines that this position is unreachable, we halve the change increment and try again, for a total of 3 tries possible. If it still fails after 3 tries, we return the original joint angles with no change. 
+
+
 # Arm Sim
 ## Testing With the Arm Sim
 First, ensure you have pybullet 3.2.5 and numpy 1.21.5. Then, navigate to arm_sim and run
