@@ -1,8 +1,8 @@
 
-# How to enable communication between 2 ros nodes through LAN (related to rover issue: https://github.com/mcgill-robotics/rover-2025/issues/73)
-
+# How to enable communication between 2 ros nodes through LAN 
 ## Info:
-This note taken by Ida and Barry during our research on 05/04/2025. While we are trying to proof-of-concept that we can publish and subscribe to a ros topic through LAN.
+This note taken by Ida and Barry during our research on 05/04/2025. While we are trying to proof-of-concept that we can publish and subscribe to a ros topic through LAN. (related to rover issue: https://github.com/mcgill-robotics/rover-2025/issues/73).
+
 ## Setup:
 - The Jetson is connected to the Dlink router via Ethernet (for now)
 - The user's computer is connected to the Dlink router via Wifi
