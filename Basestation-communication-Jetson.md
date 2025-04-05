@@ -12,6 +12,7 @@ This note taken by Ida and Barry during our research on 05/04/2025. While we are
 - To check if the network configuration is complete you can ping the machines by doing:
 
 `rover@rover-desktop:~$ ping your_local_ip`
+
 `user@userscomp:~$ ping rover-desktop.local`
 
 ## Running ROS2 on machines
