@@ -18,8 +18,9 @@ This note taken by Ida and Barry during our research on 05/04/2025. While we are
 
 Machine 1:
 
-``$ source /opt/ros/your_ros2_distribution/setup.bash # You can put that line into your ~/.bashrc`
-`$ ros2 run demo_nodes_cpp talker``
+`$ source /opt/ros/your_ros2_distribution/setup.bash # You can put that line into your ~/.bashrc`
+
+`$ ros2 run demo_nodes_cpp talker`
 
 Machine 2:
 
