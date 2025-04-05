@@ -1,9 +1,28 @@
-# How to use the ROS2 communication through LAN to the jetson
-Info:
-- The listener scripts are on the jetson and the talker are on the router.
+# How to enable communication between 2 ros nodes through LAN
+## Info:
+This note taken by Ida and Barry during our research on 05/04/2025. While we are trying to proof-of-concept that we can publish and subscribe to a ros topic through LAN.
+## Setup:
+- The Jetson is connected to the Dlink router via Ethernet (for now)
+- The user's computer is connected to the Dlink router via Wifi
+## Check connection:
+- From local user:
 
-Setup:
+`ssh rover@rover-desktop.local`
 
-From local 
-ssh 
+- To check if the network configuration is complete you can ping the machines by doing:
 
+`rover@rover-desktop:~$ ping your_local_ip`
+`user@userscomp:~$ ping rover-desktop.local`
+
+## Running ROS2 on machines
+
+Machine 1:
+`$ source /opt/ros/your_ros2_distribution/setup.bash # You can put that line into your ~/.bashrc
+$ ros2 run demo_nodes_cpp talker`
+
+Machine 2:
+`$ source /opt/ros/your_ros2_distribution/setup.bash # You can put that line into your ~/.bashrc 
+$ ros2 run demo_nodes_cpp listener`
+
+## Resources:
+https://roboticsbackend.com/ros2-multiple-machines-including-raspberry-pi/
