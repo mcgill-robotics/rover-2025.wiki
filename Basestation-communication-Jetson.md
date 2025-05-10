@@ -36,5 +36,5 @@ $ ros2 run demo_nodes_cpp listener
 
 
 ## Resources:
-https://roboticsbackend.com/ros2-multiple-machines-including-raspberry-pi/
-https://risc.readthedocs.io/2-ros-network-wifi-ethernet.html
+- https://roboticsbackend.com/ros2-multiple-machines-including-raspberry-pi/
+- https://risc.readthedocs.io/2-ros-network-wifi-ethernet.html
