@@ -31,5 +31,10 @@ $ source /opt/ros/your_ros2_distribution/setup.bash # You can put that line into
 $ ros2 run demo_nodes_cpp listener
 ```
 
+## Visual Representation
+<img width="580" alt="image" src="https://github.com/user-attachments/assets/33f52743-aef0-4a27-9ebc-2726783e2a9d" />
+
+
 ## Resources:
 https://roboticsbackend.com/ros2-multiple-machines-including-raspberry-pi/
+https://risc.readthedocs.io/2-ros-network-wifi-ethernet.html
