@@ -1,0 +1,124 @@
+# How to connect to the Jetson via ssh over Ethernet (Linux)
+
+## Install SSH:
+If you do not already have ssh installed, you can install it using the following commands:
+```
+sudo apt update
+sudo apt install openssh-client
+```
+
+## Configuring IP address of your Ethernet Port
+In order to communicate with the Jetson, we need to set our device's Ethernet IP address to have the same subnet as the Jetson's Ethernet IP address `(subnet: 192.168.1.xxx)`. The reason we chose `(subnet: 192.168.1.xxx)` as our subnet is because it is the subnet of the Antenna's router.
+
+### Option 1: Setting IP address via GUI
+1. Go to Settings → Network
+2. Click the gear icon next to your Ethernet adapter
+3 Go to the **IPv4** tab
+4. Set 
+* Method: **Manual**
+* Address: `192.168.1.xxx` (You can choose any number for xxx, 0-255, as long as it is not 1 (Antenna Router) or 69 (Jetson Ethernet Port))
+* Netmask: 255.255.255.0
+* Gateway: Leave empty
+5. Click **Apply** and reconnect the Ethernet cable
+
+### Option 2: Using terminal
+Use 
+```
+ip a
+```
+to find your device's Ethernet interface, should be something like `enXXX` for example `enp3s0`.
+Then, 
+```
+sudo ip addr add 192.168.1.XXX/24 dev enXXX
+sudo ip link set dev enXXX up
+```
+
+## Test Connection
+If not done already, connect an Ethernet cable from the Jetson to your device's Ethernet port.
+The Jetson has a static IP address set to `192.168.1.69`, so to check that everything is configured correctly, simply ping it.
+```
+ping 192.168.1.69
+```
+If you get responses, you’re connected!
+
+## SSH into the Jetson
+```
+ssh rover@192.168.1.69
+```
+* Accept the host key (yes)
+* Enter the **Jetson's password**: `mcgillrobotics`
+* You're in!
+
+## Bonus and Recommended, SSH without password
+
+### Generate SSH key
+On your device create a ssh key,
+```
+ssh-keygen -t ed25519 -C "auto-ssh"
+```
+Press Enter to accept defaults.
+
+### Copy SSH key to Jetson
+Next, use `ssh-copy-id` (you'll enter the Jetson's password one time):
+
+```
+ssh-copy-id rover@192.168.1.69
+```
+This adds your public key to the device's ~/.ssh/authorized_keys.
+
+### Test Passwordless SSH
+
+```
+ssh rover@192.168.1.69
+```
+
+You should log in without a password now.
+
+### Create a shortcut in SSH config file
+
+In `~/.ssh /`, edit or create a config file (literally just named config with no extensions). Then fill it with:
+```
+Host jetson
+    HostName 192.168.1.69
+    User rover
+    IdentityFile ~/.ssh/id_ed25519
+```
+
+Now just type: `ssh jetson`
+
+# How to enable communication between 2 ros nodes through LAN 
+
+## Overview:
+ROS2 enables devices on the same LAN to see topics published on different devices on the same network and subscribed to them. We currently use this feature to communicate control commands and receive feedback from our scripts without needing to instantiate any websockets ourselves. 
+
+## Setup:
+- The Jetson is connected the user's computer via Ethernet
+## Check connection:
+- From local user:
+
+`ping 192.168.1.69`
+
+You should be able to see replies from the Jetson, if not, refer to above section on `How to connect to the Jetson via ssh over Ethernet (Linux)` if your device is not properly setup.
+
+## Running ROS2 on machines
+
+Machine 1:
+```
+$ ros2 run demo_nodes_cpp talker
+```
+Machine 2:
+
+```
+$ ros2 run demo_nodes_cpp listener
+```
+
+## Visual Representation
+<img width="580" alt="image" src="https://github.com/user-attachments/assets/33f52743-aef0-4a27-9ebc-2726783e2a9d" />
+
+
+## Resources:
+- https://roboticsbackend.com/ros2-multiple-machines-including-raspberry-pi/
+- https://risc.readthedocs.io/2-ros-network-wifi-ethernet.html
+
+## Info:
+This note taken by Ida and Barry during our research on 05/04/2025. While we are trying to proof-of-concept that we can publish and subscribe to a ros topic through LAN. (related to rover issue: https://github.com/mcgill-robotics/rover-2025/issues/73).
