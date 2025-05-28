@@ -1,6 +1,5 @@
 # Primary Training Goals
 ## Get practice with ROS
-* Create publisher and subscriber node: [Old tutorial](https://github.com/mcgill-robotics/rover/wiki/2.-ROS-Tutorial)
 * Do the ROS2 new tutorial [Learning ROS2](https://docs.ros.org/en/humble/Tutorials.html)
 * Service + custom msg, topic
 * Build it with Colcon
