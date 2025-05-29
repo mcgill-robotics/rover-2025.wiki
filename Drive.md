@@ -10,17 +10,10 @@ The control schema relies on a geared speed system where the rover will decelera
 
 
 X -> accelerate forward
-
 O -> accelerate backward
-
 Square -> acknowledge faults (if the rover ever stops responding, hit this!)
-
 Left trigger -> gear down (decrease max speed)
-
 Right trigger -> gear up (increase max speed)
-
 Left button -> tank turn left
-
 Right button -> tank turn right
-
 Right stick -> dynamic steer (point wheels in direction stick points)
