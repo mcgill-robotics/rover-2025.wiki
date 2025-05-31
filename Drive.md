@@ -23,3 +23,15 @@ Left button -> tank turn left
 Right button -> tank turn right
 
 Right stick -> dynamic steer (point wheels in direction stick points)
+
+# Control Scripts
+
+Human drive controls consist of five primary scripts: the two drive-specific ros nodes plus three function library scripts.
+
+Steering.py provides functions to translate input into an array of wheel instructions to allow the rover to steer. Wheel_orientation_rotation() takes joystick input and interprets it as an array of angles to pass to the steering motors on the wheels. This is the function that takes the wheels and points them in a new direction. Rover_rotation() takes a button input and provides an array of wheel speeds in the form [top right, top left, bottom left, bottom right]. This is the function that causes the rover to turn tank style. Note that this is a longer function, since the direction the wheels are pointing influences which wheels need to run forward and which need to run backward.
+
+Speed_control.py provides a speed_controller class that controls all acceleration for the rover. To tune the rover speed, adjust the attributes assigned in __init__. Gears provides a list of dictionaries that control the gears the rover locks to. The current (2025-05-31) physical maximum wheel speed is 3200 rpm. Acceleration_rate, as per its name, determines how quickly the rover speeds up. However, do note that this can also be affected by history_size, since that determines the number of previous speeds that are averaged to smooth acceleration. A bigger history size means a lower acceleration rate, regardless of what the acceleration_rate attribute is. Decceleration_rate determines how quickly the rover stops when the user stops acceleration, while downshift_deceleration_rate determines how quickly we slow down when we gear down. Note that to control *turning speed*, you need to look at drive_control_node.py, *not* speed_control.py. This file only affects straight-line motion.
+
+Drive_control_node.py takes input from the controller and uses the two files previously discussed to convert them into rover speeds. It contains an attribute that affects turning speed, which is currently (2025-05-31) set to the maximum speed. It publishes the speeds to the drive_speed_input ros topic.
+
+Drive_firmware_node.py takes the output from drive_speed_input and converts it to instructions the firmware can understand. It calls the functions in driveCANCommunication.py, which send specific messages to the CAN buses. Talk to electrical for more details on this.
