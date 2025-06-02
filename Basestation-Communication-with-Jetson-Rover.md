@@ -8,7 +8,7 @@ sudo apt install openssh-client
 ```
 
 ## Configuring IP address of your Ethernet Port
-In order to communicate with the Jetson, we need to set our device's Ethernet IP address to have the same subnet as the Jetson's Ethernet IP address `(subnet: 192.168.1.xxx)`. The reason we chose `(subnet: 192.168.1.xxx)` as our subnet is because it is the subnet of the Antenna's router.
+In order to communicate with the Jetson, we need to set our device's Ethernet IP address to have the same subnet as the Jetson's Ethernet IP address `(subnet: 192.168.1.xxx)`. The reason we chose `(subnet: 192.168.1.xxx)` as our subnet is because it needs to match the subnet of the Antenna's router.
 
 ### Option 1: Setting IP address via GUI
 1. Go to Settings → Network
