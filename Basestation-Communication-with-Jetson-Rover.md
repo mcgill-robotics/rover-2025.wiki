@@ -18,10 +18,11 @@ In order to communicate with the Jetson, we need to set our device's Ethernet IP
 3 Go to the **IPv4** tab
 4. Set 
 * Method: **Manual**
-* Address: `192.168.1.xxx` (You can choose any number for xxx, 0-255, as long as it is not 1 (Antenna Router) or 69 (Jetson Ethernet Port))
+* Address: `192.168.1.xxx` 
+You can choose any number for xxx, 0-255, as long as it is not 1 or 10 (Antenna Router at Base Station and Rover, respectively), 69 (Jetson Ethernet Port), or 17 (Raspberry PI 5)
 * Netmask: 255.255.255.0
 * Gateway: Leave empty
-5. Click **Apply** and reconnect the Ethernet cable
+5. Click **Apply**, turn off and on Ethernet connection, and reconnect the Ethernet cable
 
 ### Option 2: Using terminal
 Use 
