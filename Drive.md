@@ -22,7 +22,7 @@ Left Shoulder button (L1) -> tank turn left
 
 Right Shoulder button (R1) -> tank turn right
 
-Left Analogstick -> dynamic steer (point wheels in direction stick points)
+Left Analog stick -> dynamic steer (point wheels in direction stick points)
 
 # Control Scripts
 
