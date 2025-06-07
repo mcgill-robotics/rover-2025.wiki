@@ -36,6 +36,8 @@ sudo ip addr add 192.168.1.XXX/24 dev enXXX
 sudo ip link set dev enXXX up
 ```
 
+Replacing the enXXX with your device Ethernet interface
+
 ## Test Connection
 If not done already, connect an Ethernet cable from the Jetson to your device's Ethernet port.
 The Jetson has a static IP address set to `192.168.1.69`, so to check that everything is configured correctly, simply ping it.
