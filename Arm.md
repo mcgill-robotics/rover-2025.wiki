@@ -54,3 +54,27 @@ All the topics send/receive a Float32MultiArray msg with three entries, each cor
 **/armBrushless** has elbow, shoulder, and waist.
 
 To test your functions, publish the desired position(s) into the cmd topics. If you need to retrieve the current state of any joint, subscribe to the fb topics. Good luck!
+
+# Modular System: Raspberry Pi 5
+
+## Raspberry Pi 5 role
+We are using the Raspberry Pi to offload the work with streaming camera data and running arm control code related code off the Jetson. To run our code on the Pi, you will need to run Docker.
+
+## Using Docker to run ROS2: 
+Due to compatibility issues, we are not able to have ROS2 Humble natively on the Raspberry Pi 5 since the Pi only supports Ubuntu 23.10 and newer releases. It currently runs Ubuntu 24.04. To run ROS2, we are using Docker to run a containerized version of Ubuntu 22.04. 
+
+### Docker Setup:
+Refer to our [guide here](https://github.com/mcgill-robotics/rover-2025/wiki/Docker#setup-docker) to install and set up Docker on your device 
+
+## Installing 24.04:
+Installing Ubuntu 24.04 requires using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to burn an Ubuntu 24.04 Iso file onto a MicroSD card. You can refer to this [guide](https://ubuntu.com/download/raspberry-pi) to find the link to the Raspberry Pi and Iso image.
+
+## How to use:
+### Accessing the Pi via SSH:
+
+We recommend following our [guide](https://github.com/mcgill-robotics/rover-2025/wiki/Communication-%E2%80%90-Basestation-&-Rover#how-to-connect-to-the-jetson-via-ssh-over-ethernet-linux) on setting up an SSH connection to the Jetson. These steps are very similar to connecting with the Raspberry Pi, the key difference being the static IP address you will be connecting to, which is:
+
+Raspberry Pi Ethernet IP Address: `192.168.1.17`
+
+The login information for the Jetson is: Username: `mgrobotics-rpi5` | password: `mcgillrobotics`
+
