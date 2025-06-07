@@ -127,3 +127,110 @@ $ ros2 run demo_nodes_cpp listener
 
 ## Info:
 This note taken by Ida and Barry during our research on 05/04/2025. While we are trying to proof-of-concept that we can publish and subscribe to a ros topic through LAN. (related to rover issue: https://github.com/mcgill-robotics/rover-2025/issues/73).
+
+# WebRTC Camera Stream
+
+Our current camera stream approach utilizes WebRTC, with the relevant code found in our `react-ui` directory. WebRTC establishes a connection between a Jetson-powered rover (server) and a base station (client), allowing real-time video streaming from the rover's camera to a web-based client application.
+
+---
+
+## 📊 Architecture
+
+```
++--------------------+          HTTP POST /offer           +--------------------+
+|                    | <---------------------------------- |                    |
+|     Client (UI)    |                                     |    Server (Jetson) |
+|  React + WebRTC    | ----------------------------------> |   aiohttp + aiortc |
+|                    |           SDP Answer (JSON)         |                    |
++--------------------+                                     +--------------------+
+        |                                                            |
+        |                   WebRTC Media Stream                      |
+        | <========================================================> |
+        |                                                            |
+```
+
+* **Server (`webrtc.py`)**
+  Runs on the Jetson device or rover. Captures live video from a camera (`/dev/video{id}`) and serves it over a WebRTC connection using `aiortc`.
+
+* **Client (React app)**
+  Runs at the base station. Initiates a WebRTC connection by sending an SDP offer to the server, receives the video stream, and displays it in the browser.
+
+---
+
+## 🔄 Call Flow
+
+1. **Client sends HTTP POST** to the `/offer` endpoint on the server with an SDP offer.
+2. **Server responds with an SDP answer**, setting up a WebRTC connection.
+3. **Video media stream** is transmitted from the server to the client via WebRTC.
+4. (Optional) **Data channel** can be added for control signaling in the future.
+
+---
+
+## ⚙️ Running the Code
+
+### ✅ Prerequisites
+
+* Both the rover (server) and the base station (client) must be on the **same local network/subnet** `192.168.1.XXX`. Refer to this guide to setup your laptop to be on the same subnet if you have not already: [Communication Setup Guide - Basestation and Jetson](https://github.com/mcgill-robotics/rover-2025/wiki/Communication-%E2%80%90-Basestation-&-Rover#how-to-connect-to-the-jetson-via-ssh-over-ethernet-linux)
+* You must know the **server's IP address** to configure the client. The jetson's Ethernet IP address is `192.168.1.69`.
+* Chrome browser is required for setting "insecure origins treated as secure" if not using HTTPS.
+
+---
+
+### 💻 On the Rover (Server)
+
+1. Install Python dependencies:
+
+   ```bash
+   pip install aiohttp aiortc
+   ```
+2. In the `react-ui` directory, navigate to the `react-ui/src/services/drive` directory
+
+3. Start up the WebRTC server using:
+
+   ```
+   python3 webrtc.py
+   ```
+
+---
+
+### 💼 On the Base Station (Client)
+
+1. Navigate to the React app directory in our repo `react-ui` and install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Update the client code (basestation) to point to the server's (rover's) IP address in API requests (e.g., `http://<ROVER_IP>:8081/offer`).
+At the moment, these are the places to define sever's IP address in the client code:
+* 
+* 
+
+3. Start the client:
+
+   ```bash
+   npm run dev
+   ```
+
+4. To open the website, we recommend downloading and using Chromium, as it has fewer problems with firewall-related issues. 
+
+5. Open Chromium and navigate to:
+
+   ```
+   chrome://flags/#unsafely-treat-insecure-origin-as-secure
+   ```
+
+   Add both the server address (e.g., `http://<ROVER_IP>:8081`) and the React client address (e.g., `http://localhost:3000`) to the list.
+
+6. Navigate to the `Dashboard` and use the power button in the GUI to initiate a connection. You should now see the camera on through the UI on the camera view:)
+
+---
+
+## 🛠️ Notes
+
+* Cameras are expected to be available under Linux device paths like `/dev/video0`, `/dev/video1`, etc.
+* You can double-check that the cameras are detected by running 
+```
+v4l2-ctl --list-devices
+```
+on the jetson..
