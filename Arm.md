@@ -92,7 +92,7 @@ password: `mcgillrobotics`
 The Raspberry Pi should have our Docker Image saved locally, so to run a container, open a new terminal and navigate to the `docker` directory and run:
 
 ```
-docker compose up
+sudo docker compose up
 ```
 
 This will instantiate a container in your current terminal. Open a new terminal and run: 
