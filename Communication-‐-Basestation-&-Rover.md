@@ -1,6 +1,6 @@
 # How to connect to the Jetson via ssh over Ethernet (Linux)
 
-Jetson IP Address: `192.168.1.69 (Ethernet Port)`
+Jetson IP Address (Ethernet Port): `192.168.1.69 `
 
 Jetson Username: `rover`
 
