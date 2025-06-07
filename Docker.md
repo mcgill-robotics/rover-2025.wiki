@@ -1,5 +1,3 @@
-# Docker
-
 ## What is Docker
 
 Docker is used to run software applications which require specific software packages/libraries/operating systems inside of **containers** which are instances of **Docker Images**. 
