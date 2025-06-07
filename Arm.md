@@ -85,6 +85,7 @@ Raspberry Pi Ethernet IP Address: `192.168.1.17`
 The login information for the Jetson is: 
 
 Username: `mgrobotics-rpi5`
+
 password: `mcgillrobotics`
 
 ### Running Docker:
