@@ -57,6 +57,10 @@ To test your functions, publish the desired position(s) into the cmd topics. If 
 
 # Modular System: Raspberry Pi 5
 
+Raspberry Pi IP Address (Ethernet): `192.168.1.17`
+Raspberry Pi Username: `mgrobotics-rpi5`
+Raspberry Pi Password: `mcgillrobotics`
+
 ## Raspberry Pi 5 role
 We are using the Raspberry Pi to offload the work with streaming camera data and running arm control code related code off the Jetson. To run our code on the Pi, you will need to run Docker.
 
