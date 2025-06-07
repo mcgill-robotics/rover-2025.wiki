@@ -58,7 +58,9 @@ To test your functions, publish the desired position(s) into the cmd topics. If 
 # Modular System: Raspberry Pi 5
 
 Raspberry Pi IP Address (Ethernet): `192.168.1.17`
+
 Raspberry Pi Username: `mgrobotics-rpi5`
+
 Raspberry Pi Password: `mcgillrobotics`
 
 ## Raspberry Pi 5 role
@@ -80,5 +82,8 @@ We recommend following our [guide](https://github.com/mcgill-robotics/rover-2025
 
 Raspberry Pi Ethernet IP Address: `192.168.1.17`
 
-The login information for the Jetson is: Username: `mgrobotics-rpi5` | password: `mcgillrobotics`
+The login information for the Jetson is: 
+
+Username: `mgrobotics-rpi5`
+password: `mcgillrobotics`
 
