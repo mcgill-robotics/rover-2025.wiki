@@ -207,8 +207,8 @@ Our current camera stream approach utilizes WebRTC, with the relevant code found
 
 2. Update the client code (basestation) to point to the server's (rover's) IP address in API requests (e.g., `http://<ROVER_IP>:8081/offer`).
 At the moment, these are the places to define sever's IP address in the client code:
-* 
-* 
+* `rover25_ws/src/react-ui/src/components/drive/CameraView.tsx` Line: 44 and 69
+* `rover25_ws/src/react-ui/src/components/drive/ui/WebRTCPlayer.tsx` Line: 38
 
 3. Start the client:
 
