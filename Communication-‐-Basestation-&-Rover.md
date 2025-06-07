@@ -95,7 +95,7 @@ Host jetson
 
 Now just type: `ssh jetson`
 
-# How to enable communication between 2 ros nodes through LAN 
+# Control LAN Communication using ROS2
 
 ## Overview:
 ROS2 enables devices on the same LAN to see topics published on different devices on the same network and subscribed to them. We currently use this feature to communicate control commands and receive feedback from our scripts without needing to instantiate any websockets ourselves. 
@@ -132,7 +132,7 @@ $ ros2 run demo_nodes_cpp listener
 ## Info:
 This note taken by Ida and Barry during our research on 05/04/2025. While we are trying to proof-of-concept that we can publish and subscribe to a ros topic through LAN. (related to rover issue: https://github.com/mcgill-robotics/rover-2025/issues/73).
 
-# WebRTC Camera Stream
+# Camera Live Stream Communication via WebRTC
 
 Our current camera stream approach utilizes WebRTC, with the relevant code found in our `react-ui` directory. WebRTC establishes a connection between a Jetson-powered rover (server) and a base station (client), allowing real-time video streaming from the rover's camera to a web-based client application.
 
