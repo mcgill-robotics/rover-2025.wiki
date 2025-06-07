@@ -1,6 +1,8 @@
 # How to connect to the Jetson via ssh over Ethernet (Linux)
 
 Jetson IP Address: `192.168.1.69 (Ethernet Port)`
+Jetson Username: `rover`
+Jetson Password: `mcgillrobotics`
 
 ## Install SSH:
 If you do not already have ssh installed, you can install it using the following commands:
