@@ -70,7 +70,7 @@ We are using the Raspberry Pi to offload the work with streaming camera data and
 Due to compatibility issues, we are not able to have ROS2 Humble natively on the Raspberry Pi 5 since the Pi only supports Ubuntu 23.10 and newer releases. It currently runs Ubuntu 24.04. To run ROS2, we are using Docker to run a containerized version of Ubuntu 22.04. 
 
 ### Docker Setup:
-Refer to our [guide here](https://github.com/mcgill-robotics/rover-2025/wiki/Docker#setup-docker) to install and set up Docker on your device 
+Docker should already be set up on the Pi, but you can refer to this [guide](https://github.com/mcgill-robotics/rover-2025/wiki/Docker#setup-docker) to learn more about these steps and if you want to install Docker on your machine.
 
 ## Installing 24.04:
 Installing Ubuntu 24.04 requires using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to burn an Ubuntu 24.04 Iso file onto a MicroSD card. You can refer to this [guide](https://ubuntu.com/download/raspberry-pi) to find the link to the Raspberry Pi and Iso image.
@@ -86,4 +86,28 @@ The login information for the Jetson is:
 
 Username: `mgrobotics-rpi5`
 password: `mcgillrobotics`
+
+### Running Docker:
+
+The Raspberry Pi should have our Docker Image saved locally, so to run a container, open a new terminal and navigate to the `docker` directory and run:
+
+```
+docker compose up
+```
+
+This will instantiate a container in your current terminal. Open a new terminal and run: 
+
+```
+sudo docker compose exec halley bash
+```
+
+Now you should be in the container, in the `rover25_ws` directory. Run the following to compile and source your ROS src directory:
+
+```
+colcon build
+source install/setup.bash
+```
+
+Now you should be able to call and run our ROS2 nodes:)
+
 
