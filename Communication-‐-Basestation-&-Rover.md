@@ -19,7 +19,7 @@ In order to communicate with the Jetson, we need to set our device's Ethernet IP
 ### Option 1: Setting IP address via GUI
 1. Go to Settings → Network
 2. Click the gear icon next to your Ethernet adapter
-3 Go to the **IPv4** tab
+3. Go to the **IPv4** tab
 4. Set 
 * Method: **Manual**
 * Address: `192.168.1.xxx` 
