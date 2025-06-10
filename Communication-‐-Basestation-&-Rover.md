@@ -35,14 +35,41 @@ Use
 ```
 ip a
 ```
-to find your device's Ethernet interface, should be something like `enXXX` for example `enp3s0`.
-Then, 
+to find your device's Ethernet interface, should be something like `enXXX` for example `enp3s0` or `etho0`.
+Then, run:
+
 ```
-sudo ip addr add 192.168.1.XXX/24 dev enXXX
-sudo ip link set dev enXXX up
+nmcli connection show
 ```
 
-Replacing the enXXX with your device Ethernet interface
+And you see something like:
+
+```
+NAME                UUID                                  TYPE      DEVICE
+Wired connection 1  7c59...                               ethernet  eth0
+```
+
+Note the `name of the connection` and that corresponds with your `ethernet interface` that you see ("Wired Connection 1" and "etho0" in this example). 
+
+Next, replace the following `CHANGE ME`'s with your device information in the following lines:
+
+* <CHANGE ME 1>: Name of Connection in double quotes `""`
+* <CHANGE ME 2>: Any number 0-255 **except** 1 or 10 (Antenna Router at Base Station and Rover, respectively), 69 (Jetson Ethernet Port), or 17 (Raspberry PI 5 Ethernet Port)
+
+```
+nmcli connection modify <CHANGE ME 1> \
+  ipv4.addresses 192.168.1.<CHANGE ME 2>/24 \
+  ipv4.gateway 192.168.1.1 \
+  ipv4.dns "8.8.8.8 1.1.1.1" \
+  ipv4.method manual
+```
+
+Finally,
+
+```
+nmcli connection down <CHANGE ME 1>
+nmcli connection up <CHANGE ME 1>
+```
 
 ## Test Connection
 If not done already, connect an Ethernet cable from the Jetson to your device's Ethernet port.
