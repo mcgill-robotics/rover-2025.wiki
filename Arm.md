@@ -55,6 +55,8 @@ All the topics send/receive a Float32MultiArray msg with three entries, each cor
 
 To test your functions, publish the desired position(s) into the cmd topics. If you need to retrieve the current state of any joint, subscribe to the fb topics. Good luck!
 
+***
+
 # Modular System: Raspberry Pi 5
 
 Raspberry Pi IP Address (Ethernet): `192.168.1.17`
@@ -64,16 +66,18 @@ Raspberry Pi Username: `mgrobotics-rpi5`
 Raspberry Pi Password: `mcgillrobotics`
 
 ## Raspberry Pi 5 role
-We are using the Raspberry Pi to offload the work with streaming camera data and running arm control code related code off the Jetson. To run our code on the Pi, you will need to run Docker.
+We are using the Raspberry Pi to offload the work with streaming camera data and running arm control code related code off the Jetson. To run our code on the Pi, you will need to run **Docker**.
 
-## Using Docker to run ROS2: 
-Due to compatibility issues, we are not able to have ROS2 Humble natively on the Raspberry Pi 5 since the Pi only supports Ubuntu 23.10 and newer releases. It currently runs Ubuntu 24.04. To run ROS2, we are using Docker to run a containerized version of Ubuntu 22.04. 
-
-### Docker Setup:
-Docker should already be set up on the Pi, but you can refer to this [guide](https://github.com/mcgill-robotics/rover-2025/wiki/Docker#setup-docker) to learn more about these steps and if you want to install Docker on your machine.
+## Why we use Docker to run ROS2: 
+ROS2 Humble requires running Ubuntu 22.04. Due to compatibility issues with Raspberry Pi 5 and Ubuntu 22.04, we are unable to run ROS2 Humble natively on the Raspberry Pi 5, as the Pi only supports Ubuntu 23.10 and newer releases. As of June 6th, 2025, it currently uses Ubuntu 24.04. To run ROS2, we are using Docker to run a containerized version of Ubuntu 22.04. 
 
 ## Installing 24.04:
 Installing Ubuntu 24.04 requires using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to burn an Ubuntu 24.04 Iso file onto a MicroSD card. You can refer to this [guide](https://ubuntu.com/download/raspberry-pi) to find the link to the Raspberry Pi and Iso image.
+
+## Docker Setup:
+Docker should already be set up on the Pi, but you can refer to this [guide](https://github.com/mcgill-robotics/rover-2025/wiki/Docker#setup-docker) to learn more about these steps and if you want to install Docker on your machine.
+
+***
 
 ## How to run ROS2 on Raspberry Pi 5:
 ### Accessing the Pi via SSH:
@@ -108,6 +112,14 @@ Now you should be in the container, in the `rover25_ws` directory. Run the follo
 colcon build
 source install/setup.bash
 ```
+
+In the case that there is no image, or you would like to build from scratch again, you can go to `docker` directory and run:
+
+```
+sudo docker compose build
+```
+
+Just as a FYI, once you built an image there is no need to keep building it again unless you want to change the underlying environment through the Dockerfile in which case building again is necessary. Otherwise, you can just launch a container as discussed above.
 
 Now you should be able to call and run our ROS2 nodes:)
 
