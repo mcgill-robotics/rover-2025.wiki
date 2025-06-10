@@ -50,7 +50,7 @@ However, containers are volatile by default, i.e. any changes made inside them (
 
 * **Dockerfile**: _Script to build a Docker image_
 
-* **Docker Image**: _Blueprint of a full software environment_
+* **Docker Image**: _Base copy of a software environment_
 
 * **Container**: _Runnable instance of an image_
 
