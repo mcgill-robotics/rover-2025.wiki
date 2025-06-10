@@ -75,14 +75,14 @@ Docker should already be set up on the Pi, but you can refer to this [guide](htt
 ## Installing 24.04:
 Installing Ubuntu 24.04 requires using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to burn an Ubuntu 24.04 Iso file onto a MicroSD card. You can refer to this [guide](https://ubuntu.com/download/raspberry-pi) to find the link to the Raspberry Pi and Iso image.
 
-## How to use:
+## How to run ROS2 on Raspberry Pi 5:
 ### Accessing the Pi via SSH:
 
 We recommend following our [guide](https://github.com/mcgill-robotics/rover-2025/wiki/Communication-%E2%80%90-Basestation-&-Rover#how-to-connect-to-the-jetson-via-ssh-over-ethernet-linux) on setting up an SSH connection to the Jetson. These steps are very similar to connecting with the Raspberry Pi, the key difference being the static IP address you will be connecting to, which is:
 
 Raspberry Pi Ethernet IP Address: `192.168.1.17`
 
-The login information for the Jetson is: 
+The login information for the Raspberry Pi is: 
 
 Username: `mgrobotics-rpi5`
 
