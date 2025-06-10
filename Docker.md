@@ -1,6 +1,6 @@
 # Docker Overview
 
-Docker is used to run software applications in isolated environments called **containers**, which are created from **Docker images**. These containers encapsulate all the software dependencies—such as libraries, tools, and even the operating system version—required to run an application.
+Docker is used to run software applications in isolated environments called **containers**, which are created from **Docker images**. These containers encapsulate all the software dependencies, such as libraries, tools, and even the operating system version, required to run an application.
 
 ---
 
