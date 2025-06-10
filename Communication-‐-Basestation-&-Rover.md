@@ -13,7 +13,7 @@ sudo apt update
 sudo apt install openssh-client
 ```
 
-## Configuring IP address of your Ethernet Port
+## Creating a Static IP address on your local Ethernet Port
 In order to communicate with the Jetson, we need to set our device's Ethernet IP address to have the same subnet as the Jetson's Ethernet IP address `(subnet: 192.168.1.xxx)`. The reason we chose `(subnet: 192.168.1.xxx)` as our subnet is because it needs to match the subnet of the Antenna's router.
 
 Depending if you installed the Desktop or Server version of Ubuntu, you can use one of the two following options to set a static IP address:
