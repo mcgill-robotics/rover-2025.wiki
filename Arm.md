@@ -1,5 +1,5 @@
 # Arm Control
-## Control Schema
+## Controller Layout
 
 There are two modes we can use to control the arm: inverse kinematics for intuitive motion along the cartesian planes, and joint control for precise adjustment of the arm's position. Joint control only adjusts one particular joint at a time, while IK control changes all of them at once. The full schema is as follows:
 
