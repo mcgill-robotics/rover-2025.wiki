@@ -1,4 +1,34 @@
 # Arm Control
+## Control Schema
+
+There are two modes we can use to control the arm: inverse kinematics for intuitive motion along the cartesian planes, and joint control for precise adjustment of the arm's position. Joint control only adjusts one particular joint at a time, while IK control changes all of them at once. The full schema is as follows:
+
+Square -> increase speed
+
+O -> decrease speed 
+
+Start -> switch schemas between IK and joint control
+
+### IK Control
+
+D-Pad Up/Down -> move vertically
+
+D-Pad Left/Right -> move horizontally
+
+Left Analog Stick -> move forward/back
+
+Right/Left Buttons -> tilt up/down 
+
+Select -> define "front" plane for purposes of horizontal motion
+
+### Joint Control
+
+Right Analog Stick -> adjust joint
+
+Triangle -> cycle to next active joint
+
+X -> cycle to previous active joint
+
 ## Inverse Kinematics
 The purpose of inverse kinematics is to calculate the joint angles required to achieve a desired end effector position. Many robots use a velocity-based or heuristic approach to solving this problem, but our arm design allows us to do something a little simpler. Our arm, as per competition requirements, has five degrees of motion. Three joints control position on the YZ plane, one controls rotation around the Y axis, and the final joint controls the rotation of the end effector. As such, we are able to use a trigonometric approach to calculating joint angles.
 
@@ -21,12 +51,6 @@ The arm as viewed from the top, showing the waist rotation pointing to the hand.
 Once all the angle sets are collected, they are routed into legalIKPositionPicker. Although we previously assumed all joints could rotate 360 degrees, this is not the case. This function begins with a loop that checks each angle in an angle set for whether it is physically achievable and discards the set if it is not. Typically, this leaves only one position, assuming an achievable position was possible. If it produces multiple, we choose the position that is closest to the current position, and this is the final output of the function.
 
 TL;DR we calculate the four possible arrangements of joints using cosine law and inverse tangent, then pick whichever one obeys the physical limits of the joints.
-
-## Arm up/down tilt
-The upDownTilt uses inverse kinematics to compute new angles in radians for the joints [waist, shoulder, elbow, wrist, hand] after tilting the claw up or down, but maintaining the same position in space at the base of the claw. It takes in as input joystick_input, normalized between -1 and 1 where negative inputs move down and positive inputs move up, and the current angles cur_angles as a list in radians. 
-
-This function first computes the transformation matrix associated to the current angles using the arm_kinematics.forwardKinematics function. It then converts it into a list of the current position in the form [x, y, z, X, Y, Z] using arm_kinematics.Mat2Pose. Since we want to maintain the x,y,z position, we use arm_kinematics.inverseKinematics and pass in the current position with its Y value (pitch) modified by the amount we want to tilt, determined by the joystick input and a speed modifier, and this should give us the new joint angles. If inverseKinematics determines that this position is unreachable, we halve the change increment and try again, for a total of 3 tries possible. If it still fails after 3 tries, we return the original joint angles with no change. 
-
 
 # Arm Sim
 ## Testing With the Arm Sim
