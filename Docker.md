@@ -99,6 +99,7 @@ Now you should able to work and access our repo as if you have your own Linux se
 
 ## Debug
 
+### No src in docker container
 In the docker container, if you are unable to see `src` in rover25_ws make sure that docker is a part of the sudo group using the following lines:
 ```
 sudo groupadd docker
