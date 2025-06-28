@@ -96,3 +96,16 @@ source install/setup.bash
 ```
 
 Now you should able to work and access our repo as if you have your own Linux setup:)
+
+## Debug
+
+In the docker container, if you are unable to see `src` in rover25_ws make sure that docker is a part of the sudo group using the following lines:
+```
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+```
+Then try relaunching the container using 
+```
+docker compose up # In the src/docker directory
+docker compose exec halley bash # In a new terminal
