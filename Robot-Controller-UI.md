@@ -1,249 +1,356 @@
 # Robot Controller UI
 
-A Next.js-based web interface for controlling and monitoring the McGill Robotics rover. This application provides real-time control capabilities for the rover's drive system, robotic arm, and camera feeds through an intuitive web interface.
+A Next.js-based web interface for controlling and monitoring the Mars Rover's teleoperation systems. This UI provides real-time data visualization, motor diagnostics, and system control capabilities.
 
-## Project Architecture
-
-This is a **Next.js 15** application built with **TypeScript**, **Tailwind CSS**, and **React 19**. The UI communicates with backend services through WebRTC for camera streams and WebSocket/HTTP APIs for robot control.
-
-### Technology Stack
-- **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: Tailwind CSS 4
-- **Charts**: Recharts
-- **Icons**: Lucide React
-- **HTTP Client**: Axios
-- **Real-time Communication**: WebRTC, WebSockets
-
-## Folder Structure
+## 📁 Project Structure
 
 ```
-src/
-├── app/                          # Next.js App Router pages
-│   ├── globals.css              # Global styles
-│   ├── layout.tsx               # Root layout with navbar
-│   ├── page.tsx                 # Home page (redirects to /status)
-│   ├── arm/                     # Arm control page
-│   ├── drive/                   # Drive control page
-│   └── status/                  # System status page
+robot-controller-ui/
+├── README.md                    # This documentation
+├── package.json                 # Dependencies and npm scripts
+├── next.config.ts              # Next.js configuration
+├── tsconfig.json               # TypeScript configuration
+├── eslint.config.mjs           # ESLint configuration
+├── postcss.config.mjs          # PostCSS configuration
+├── .gitignore                  # Git ignore rules
 │
-├── components/                   # Reusable UI components
-│   ├── icons/                   # Custom icon components
-│   ├── layout/                  # Layout components (navbar, etc.)
-│   ├── sections/                # Page-specific component sections
-│   │   ├── arm/                 # Arm-related components
-│   │   │   ├── control/         # Arm control interface & PS4 controller
-│   │   │   ├── info/            # Arm telemetry & joint information
-│   │   │   └── view/            # 3D arm visualizer
-│   │   └── drive/               # Drive-related components
-│   │       ├── camera/          # Camera feed & pan-tilt control
-│   │       └── mobility/        # Drive controls & diagnostics
-│   │           ├── control/     # Drive controls, headlights, speed
-│   │           ├── info/        # Motor diagnostics, speedometer, charts
-│   │           └── navigation/  # GPS panel
-│   └── ui/                      # Generic UI components (buttons, etc.)
+├── public/                     # Static assets
+│   ├── mcgillRobotics.svg     # Logo
+│   └── gamepads/              # Gamepad icons
+│       ├── base.svg
+│       ├── bumper.svg
+│       └── ...
 │
-├── config/                      # Configuration files
-│   ├── camera.ts               # Camera device configurations
-│   └── network.ts              # Network settings (IP addresses)
-│
-├── context/                     # React contexts
-│   └── NavbarContext.tsx       # Navbar state management
-│
-├── hooks/                       # Custom React hooks
-│   ├── useBandwidthStats.ts    # Network bandwidth monitoring
-│   ├── useCameraList.ts        # Camera device enumeration
-│   └── useWebRTCStreams.ts     # WebRTC video streaming
-│
-├── lib/                        # Utility libraries
-│   └── utils.ts                # Common utility functions
-│
-└── assets/                     # Static assets
-    └── images/                 # Image files
+└── src/                        # Source code
+    ├── app/                    # Next.js App Router
+    │   ├── layout.tsx          # Root layout
+    │   ├── page.tsx            # Home page
+    │   ├── globals.css         # Global styles
+    │   ├── arm/                # Arm control page
+    │   ├── drive/              # Drive control page
+    │   └── status/             # System status page
+    │
+    ├── components/             # React components
+    │   ├── icons/              # Icon components
+    │   ├── ui/                 # Reusable UI components
+    │   │   ├── ArrowButton.tsx
+    │   │   ├── DPad.tsx
+    │   │   ├── IconButton.tsx
+    │   │   └── PowerButton.tsx
+    │   ├── layout/             # Layout components
+    │   │   └── navbar/         # Navigation bar
+    │   └── sections/           # Feature sections
+    │       ├── arm/            # Arm control components
+    │       │   ├── control/    # Arm control interface
+    │       │   ├── info/       # Arm information display
+    │       │   └── view/       # Arm visualization
+    │       └── drive/          # Drive system components
+    │           ├── camera/     # Camera controls
+    │           └── mobility/   # Drive controls & info
+    │               ├── control/    # Drive controls
+    │               ├── info/       # Motor diagnostics
+    │               └── navigation/ # GPS & navigation
+    │
+    ├── hooks/                  # Custom React hooks
+    │   ├── useBandwidthStats.ts
+    │   ├── useCameraList.ts
+    │   ├── useDriveData.ts
+    │   └── useWebRTCStreams.ts
+    │
+    ├── store/                  # State management (Zustand)
+    │   ├── index.ts
+    │   ├── rosStore.ts
+    │   └── types.ts
+    │
+    ├── context/                # React contexts
+    │   └── NavbarContext.tsx
+    │
+    ├── config/                 # Configuration files
+    │   ├── camera.ts
+    │   └── network.ts
+    │
+    ├── lib/                    # Utility libraries
+    │   └── utils.ts
+    │
+    └── assets/                 # Asset files
+        └── images/
+            └── logo.png
 ```
-
-```
-public/                         # Static files served by Next.js
-├── mcgillRobotics.svg         # Logo/favicon
-└── gamepads/                  # PS4 controller button icons
-    ├── base.svg, bumper.svg, circle.svg, etc.
-```
-
-## Application Features
-
-### Drive Control (`/drive`)
-- **Camera Feed**: Real-time WebRTC video streaming from rover cameras
-- **Pan-Tilt Control**: D-pad interface for camera positioning
-- **Mobility Controls**: 
-  - Drive control interface
-  - Headlight toggle
-  - Maximum speed adjustment knob
-- **Diagnostics**:
-  - Real-time speedometer cluster
-  - Motor diagnostic panels with telemetry
-  - Performance charts and graphs
-- **Navigation**: GPS panel for location tracking
-
-### Arm Control (`/arm`)
-- **Visualizer**: Real-time representation of arm position
-- **PS4 Controller Interface**: Visual gamepad for arm control
-- **Joint Information**: 
-  - Individual joint position and status
-  - Coordinate display system
-  - Speed control sliders
-- **Command Log**: History of sent commands
-- **Performance Graphs**: Joint movement and performance charts
-
-### Status Page (`/status`)
-- System health monitoring
-- Connection status indicators
-- Overall rover diagnostics
-
-## How the Website Works
-
-### Frontend Architecture
-1. **Next.js App Router**: Modern file-based routing system
-2. **Component Architecture**: Modular, reusable components organized by feature
-3. **Real-time Communication**: 
-   - WebRTC for low-latency camera streams
-   - WebSocket connections for control commands
-   - HTTP APIs for configuration and status
-
-### Camera System
-- **WebRTC Streaming**: Direct peer-to-peer video streaming
-- **Device Detection**: Automatic camera enumeration and selection
-- **Bandwidth Monitoring**: Real-time network performance tracking
-- **Auto-reconnection**: Automatic stream recovery on connection loss
-
-### Control Systems
-- **Gamepad Integration**: PS4 controller support for control
-- **Real-time Feedback**: Live telemetry and status updates
-- **Safety Features**: Speed limiting and emergency stops
 
 ## Getting Started
 
 ### Prerequisites
-- **Node.js** 18+ 
-- **npm** or **yarn**
-- **Python 3.8+** (for backend services)
+
+- **Node.js** (v18 or higher)
+- **npm** (comes with Node.js)
 
 ### Installation
 
-1. **Install frontend dependencies:**
+1. **Navigate to the project directory:**
+   ```bash
+   cd teleop/robot-controller-ui
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+### Running the Development Server
+
+1. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+2. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+   The page will auto-reload when you make changes to the code.
+
+### Building for Production
+
+1. **Create a production build:**
+   ```bash
+   npm run build
+   ```
+
+2. **Start the production server:**
+   ```bash
+   npm start
+   ```
+
+### Other Commands
+
+- **Lint the code:**
+  ```bash
+  npm run lint
+  ```
+
+## 🛠️ Technology Stack
+
+- **Framework:** Next.js 15.3.3 with App Router
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **State Management:** Zustand
+- **Charts:** Recharts
+- **HTTP Client:** Axios
+- **Icons:** Lucide React
+- **Build Tool:** Turbopack (Next.js built-in)
+
+## 🔧 Configuration Files
+
+### `next.config.ts`
+Next.js configuration for build settings, redirects, and environment variables.
+
+### `tsconfig.json`
+TypeScript compiler configuration with path aliases and strict type checking.
+
+### `tailwind.config.js`
+Tailwind CSS configuration for custom themes, colors, and responsive breakpoints.
+
+### `eslint.config.mjs`
+ESLint configuration for code quality and consistency.
+
+## 📱 Application Pages
+
+### Home Page (`/`)
+- Overview dashboard
+- System status summary
+- Quick navigation to subsystems
+
+### Drive Page (`/drive`)
+- Motor diagnostics and control
+- Speed monitoring
+- Camera feeds
+- GPS navigation
+
+### Arm Page (`/arm`)
+- Arm joint control
+- Position visualization
+- Command logging
+- PS4 controller interface
+
+### Status Page (`/status`)
+- System health monitoring
+- Connection status
+- Performance metrics
+
+## 🎨 Component Architecture
+
+### UI Components (`src/components/ui/`)
+Reusable interface elements:
+- **ArrowButton**: Directional navigation buttons
+- **DPad**: D-pad controller interface
+- **IconButton**: Icon-based action buttons
+- **PowerButton**: System power controls
+
+### Section Components (`src/components/sections/`)
+Feature-specific components organized by system:
+
+#### Drive Section
+- **MobilityPanel**: Main drive interface
+- **DriveControl**: Speed and direction controls
+- **DriveInfo**: Motor diagnostics display
+- **CameraView**: Camera feed integration
+- **GPSPanel**: Navigation information
+
+#### Arm Section
+- **ArmControl**: Joint position controls
+- **ArmInfo**: Joint status and coordinates
+- **ArmView**: 3D visualization
+- **PS4Controller**: Gamepad interface
+
+### Layout Components (`src/components/layout/`)
+- **Navbar**: Main navigation with responsive design
+- **Logo**: Brand identity component
+
+## 🔗 State Management
+
+The application uses **Zustand** for state management:
+
+### ROS Store (`src/store/rosStore.ts`)
+- WebSocket connection management
+- Real-time data from ROS topics
+- Motor diagnostics and status
+- System health monitoring
+
+### Store Types (`src/store/types.ts`)
+TypeScript definitions for all state interfaces and data structures.
+
+## 🪝 Custom Hooks
+
+### `useDriveData`
+Manages drive system data including motor diagnostics, speeds, and connection status.
+
+### `useWebRTCStreams`
+Handles camera stream connections and WebRTC communication.
+
+### `useCameraList`
+Manages available camera sources and switching between feeds.
+
+### `useBandwidthStats`
+Monitors network performance and data usage statistics.
+
+## 🚨 Common Troubleshooting
+
+### Installation Issues
+
+**Problem:** `npm install` fails with permission errors
 ```bash
-cd teleop/robot-controller-ui
+# Solution: Use npm with proper permissions
+sudo npm install -g npm@latest
 npm install
 ```
 
-2. **Install backend service dependencies:**
+**Problem:** Node.js version compatibility
 ```bash
-# Install Python dependencies for services
-pip install -r requirements.txt
+# Check your Node.js version
+node --version
+
+# Install Node.js 18+ if needed
+# Visit: https://nodejs.org/
 ```
 
-### Running the Application
+### Development Server Issues
 
-#### 1. Start Backend Services
-
-**Camera Service (WebRTC Server):**
+**Problem:** Port 3000 already in use
 ```bash
-cd teleop/services/camera
-python webrtc.py
-```
-- Runs on port **8081**
-- Provides WebRTC signaling and camera device enumeration
-- Handles video streaming from V4L2 devices
+# Solution: Use a different port
+npm run dev -- -p 3001
 
-**ROS Services:**
-```bash
-# Start ROS2 nodes for robot control
-cd teleop/services/ros
-python ros_manager.py
+# Or kill the process using port 3000
+lsof -ti:3000 | xargs kill -9
 ```
 
-#### 2. Start Frontend Development Server
-
+**Problem:** Hot reload not working
 ```bash
-cd teleop/robot-controller-ui
+# Solution: Clear Next.js cache
+rm -rf .next
 npm run dev
 ```
-- Runs on port **3000** by default
-- Hot-reload enabled for development
-- Access at `http://localhost:3000`
 
-#### 3. Production Build
+### Build Issues
 
+**Problem:** TypeScript compilation errors
 ```bash
-# Build for production
-npm run build
+# Solution: Check TypeScript configuration
+npx tsc --noEmit
 
-# Start production server
-npm start
+# Fix type errors in your code
+# Check tsconfig.json for strict settings
 ```
 
-## Service Integration
-
-### Camera Service (`teleop/services/camera/webrtc.py`)
-- **WebRTC Signaling Server**: Handles peer connection establishment
-- **Device Management**: Lists and manages V4L2 camera devices
-- **Bandwidth Monitoring**: Provides real-time streaming statistics
-- **CORS Support**: Enables cross-origin requests from the web UI
-
-### ROS Integration (`teleop/services/ros/`)
-- **ROS2 Bridge**: Connects web interface to ROS2 ecosystem
-- **Publisher/Subscriber Nodes**: Handle command transmission and telemetry
-- **Message Interfaces**: Custom message types for rover communication
-
-## Network Configuration
-
-### Development Setup
-- **Frontend**: `localhost:3000`
-- **WebRTC Service**: `localhost:8081`
-- **Camera IP**: Configured in `src/config/network.ts`
-
-### Production Setup
-Update `src/config/network.ts` to point to your rover's IP address:
-```typescript
-export const CAMERAIP = "192.168.1.100" // Replace with rover IP
+**Problem:** Build fails with memory issues
+```bash
+# Solution: Increase Node.js memory limit
+NODE_OPTIONS="--max-old-space-size=4096" npm run build
 ```
 
-## Supported Camera Devices
+### Runtime Issues
 
-The application supports these camera types (configured in `src/config/camera.ts`):
-- USB 2.0 Camera
-- Logitech HD Webcam  
-- VGA USB Camera
-- CC HD webcam
+**Problem:** Components not rendering
+- Check browser console for JavaScript errors
+- Verify all imports are correct
+- Ensure components are properly exported
 
-## Development
+**Problem:** Styles not loading
+```bash
+# Solution: Rebuild Tailwind CSS
+rm -rf .next
+npm run dev
+```
 
-### Adding New Features
-1. **Components**: Add to appropriate section in `src/components/sections/`or in `src/components/ui/` for reusable components
-2. **Pages**: Create new routes in `src/app/`
-3. **Hooks**: Add custom hooks in `src/hooks/`
-4. **Services**: Extend backend services in `teleop/services/`
-
-### Code Style
-- **TypeScript**: Strict type checking enabled
-- **ESLint**: Code linting with Next.js configuration
-- **Tailwind CSS**: Utility-first styling approach
-
-## Troubleshooting
-
-### Camera Issues
-- Ensure camera devices are not in use by other applications
-- Check V4L2 device permissions: `ls -la /dev/video*`
-- Verify WebRTC service is running on port 8081
-
-### Connection Issues
+**Problem:** API connection issues
+- Verify backend services are running
 - Check network configuration in `src/config/network.ts`
-- Ensure all backend services are running
-- Verify firewall settings for required ports
+- Inspect browser Network tab for failed requests
 
 ### Performance Issues
-- Monitor bandwidth usage in the drive interface
-- Check browser console for WebRTC connection errors
-- Ensure adequate network bandwidth for video streaming
 
-## License
+**Problem:** Slow page loads
+- Check for large bundle sizes: `npm run build`
+- Optimize images in the `public/` directory
+- Review component re-rendering with React DevTools
 
-This project is part of the McGill Robotics rover system. Please refer to the main project license for usage terms.
+**Problem:** Memory leaks
+- Check for unsubscribed WebSocket connections
+- Review useEffect cleanup functions
+- Monitor browser memory usage in DevTools
+
+### Environment Issues
+
+**Problem:** Environment variables not loading
+```bash
+# Create .env.local file in project root
+NEXT_PUBLIC_API_URL=http://localhost:8082
+NEXT_PUBLIC_WS_URL=ws://localhost:8082/ws
+```
+
+**Problem:** CORS errors when connecting to backend
+- Verify backend CORS configuration
+- Check API URLs in network configuration
+- Ensure proper protocol (http/https, ws/wss)
+
+## 🔍 Debugging Tips
+
+### Browser DevTools
+1. **Console Tab**: Check for JavaScript errors and warnings
+2. **Network Tab**: Monitor API requests and WebSocket connections
+3. **React DevTools**: Inspect component state and props
+4. **Performance Tab**: Profile rendering performance
+
+### Next.js Debugging
+```bash
+# Enable debug mode
+DEBUG=* npm run dev
+
+# Check build analysis
+npm run build -- --analyze
+```
+
+### Common Error Messages
+
+**"Module not found"**
+- Check import paths and file extensions
+- Verify the
