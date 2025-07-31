@@ -70,7 +70,7 @@ You can download docker-desktop via the following [link](https://www.docker.com/
 To build the docker image, run the following command in the **docker**  directory. This will take a while to build, but you only need to do it once unless you change the dockerfile.
 
 ```
-sudo docker compose --build
+sudo docker compose build
 ```
 
 ## Running the Docker Container
