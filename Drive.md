@@ -126,6 +126,6 @@ This script defines the **`pantilt`** ROS2 node, which controls a pan-tilt camer
 | Topic Name           | Direction  | Message Type                                | Purpose |
 |----------------------|------------|---------------------------------------------|---------|
 | `gamepad_input_drive`| Subscribe  | `msg_srv_interface/msg/GamePadInput`        | Receive D-pad input for pan/tilt control. |
-| `roverGPSData`       | Publish    | `std_msgs/msg/Float32MultiArray`            | Publishes GPS coordinates from the PanTiltGPS hardware as [# of Satellites, Latitude Longtitude]. |
+| `roverGPSData`       | Publish    | `std_msgs/msg/Float32MultiArray`            | Publishes GPS coordinates from the PanTiltGPS hardware as [# of Satellites, Latitude, Longtitude]. |
 | `roverIMUData`       | Publish    | `std_msgs/msg/Float32MultiArray`            | Publishes IMU sensor readings from the PanTiltGPS hardware. |
 
