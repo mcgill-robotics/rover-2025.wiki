@@ -6,17 +6,17 @@ Download Ubuntu 22.04 image from [here](https://releases.ubuntu.com/jammy/). For
 
 Several options are available for installing Ubuntu:
 
+- **[Dual-boot](https://www.linuxtechi.com/dual-boot-ubuntu-22-04-and-windows-11/):**  (Best imo!!!!!!)  
+  More steps involved, but it offers the best option for running simulators, and interfacing with other external devices such as the jetson.
+
 - **[VirtualBox](https://www.virtualbox.org/):**  
   (Windows/Linux) Slow but open-source and easy to install. Does not support Mac with Arm processors.
 
 - **[VMWare](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion):**  
   (Windows/Mac/Linux) Requires creating a Broadcom account to download; marginally better than VirtualBox. VMWare Fusion supports Mac.
 
-- **[WSL](https://learn.microsoft.com/en-us/windows/wsl/install):** (Best imo!!!!!!)  
+- **[WSL](https://learn.microsoft.com/en-us/windows/wsl/install):**
   (Windows) Fast but might have graphics compatibility issues with Gazebo.
-
-- **[Dual-boot](https://www.linuxtechi.com/dual-boot-ubuntu-22-04-and-windows-11/):**  
-  More steps involved, but it offers the best performance.
 
 ## 2. Install ROS 2 Humble and Colcon
 
