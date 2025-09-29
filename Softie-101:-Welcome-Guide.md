@@ -12,7 +12,7 @@
 * Check out the debug log here in the wiki
 * Look at the development procedure, also here on the wiki
 Practice filling up the debug log, and following the development procedure in the development guide
-## Gazebo
+## Gazebo (Optional)
 * [Install gazebo](https://gazebosim.org/docs/fortress/ros_installation/)
 * Learn to make simulation objects and control the sim through ROS
 * Do the [tutorial](https://gazebosim.org/docs/fortress/building_robot/)
