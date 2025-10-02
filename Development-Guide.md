@@ -1,8 +1,8 @@
 # Design process
-1. Create an issue on the task board with a description defining why the task is necessary and what it depends on
-2. Create a folder in the [software drive](https://drive.google.com/open?id=1drBrfkqIC0-tfouLXPhceNmQ8VJ939MG) titled the name of the task with a documentation doc copied from the [template](https://docs.google.com/document/u/0/d/11zkJKArnNYaj7eXT9vIvw1mVdN-TUqySwrQDsQXOxA4/edit)
-3. Fill up the sections including any links with potential and add a summary of what that resource covers 
-4. Start working!
+1. Create an issue on the task board with an indication of what subsystem it's part of and its priority and add yourself as an assignee
+2. Fill in the issue body with information about the task, useful links, dependencies, etc.
+3. Get lead approval
+4. Start working! Add comments to the issue as you go with the date and the work completed, problems encountered, information learned, etc.
 5. Create a pull request and request review from division leader or SW lead
 6. Add final documentation to the wiki
 7. Present your task at a weekly meeting
@@ -61,3 +61,11 @@ Returns
         Description
 """
 ```
+
+## Type Annotations
+_Many_ bugs are caused by improper typing. Thus, even though we work primarily in dynamically-typed Python, always annotate types on function parameters and return types! This looks like so:
+```
+def func(a : int, b : Class, c : int | float | None = None) -> list[bool]
+    # Your code here
+```
+You can also do this for variables if needed! Add them wherever you think they might be helpful to allow text editors like VSCode to provide type hints that make development easier.
