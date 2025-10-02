@@ -11,7 +11,7 @@
 * Check out some closed Pull Requests to see how we do code reviews
 ## Software Development Practices
 * Check out the debug log here in the wiki
-* Look at the development procedure, also here on the wiki
+* Look at the development procedure here on the wiki
 Practice filling up the debug log, and following the development procedure in the development guide
 ## Gazebo (Optional)
 * [Install gazebo](https://gazebosim.org/docs/fortress/ros_installation/)
