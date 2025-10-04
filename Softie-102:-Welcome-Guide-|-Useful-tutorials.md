@@ -23,4 +23,4 @@ Practice filling up the debug log, and following the development procedure in th
 * If you've never used Python or need a refresher, check out [Python/OOP](https://realpython.com/python3-object-oriented-programming/) 
 
 ### Lost?
-If you can't find who you're looking for, check out the [member list] (https://docs.google.com/document/d/1pTvrImAvgnxdq-d27rVPe8fTBtzupvOz63djaP_xuAE/edit?tab=t.0) for everyone's (terrible) photos.
+If you can't find who you're looking for, check out the [member list](https://docs.google.com/document/d/1pTvrImAvgnxdq-d27rVPe8fTBtzupvOz63djaP_xuAE/edit?tab=t.0) for everyone's (terrible) photos.
