@@ -25,4 +25,20 @@ Run this on your command line:
 
 `pip install paho-mqtt`
 
+# Configuration
+
+By default, MQTT will only work within a localhost (only exchange information within a single computer).
+For it to be able to connect multiple devices, it is necessary to modify the mosquitto.conf file. 
+
+On Windows, you should be able to find it at C:\Program Files\mosquitto\ or C:\mosquitto\
+On Linux, you can find the file at /etc/mosquitto/
+
+You need to add the following lines:
+
+`listener 1883 0.0.0.0`
+
+`allow_anonymous true`
+
+
+
 
