@@ -1,6 +1,6 @@
 # Drive
 
-Drive is set up to run on any Windows or Linux computer. Please make sure you are **not** using the broken PS4 controller--if drive kills itself and its terminal, you are using the broken PS4 controller.
+Drive is set up to run on any Windows or Linux computer. Please make sure you are **not** using the broken PS4 controller--if drive kills itself and its terminal, you are using the broken PS4 controller. The red one is known to work.
 
 ## Setup
 If you are running Windows, you will need MQTT to run drive. Install it following the instructions [here](https://github.com/mcgill-robotics/rover-2025/wiki/MQTT:-Installation-and-Set-Up).
