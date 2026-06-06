@@ -86,8 +86,20 @@ Provides a speed_controller class that monitors the wheel acceleration and speed
 
 **Important:** The CSA requires our speed remain below 3km/h. As such, there is a hard-coded flag called `csa_speed_limit` that is by default set to true. **Do not push a change that sets it to false!** It's far better that we forget to set it to false and drive slowly than forget to set it back to true and get banned from the CSA. 
 
+## `drive_control_node_v2.py`
+This script defines the **`drive_control_V2_node`** ROS2 node, which processes `gamepad_input_drive` messages, converts them to wheel speeds, and sends them to the CAN bus. It also manages control modes, gear shifting, and fault acknowledgment. Additionally, it receives and monitors information from the CAN bus, collecting diagnostic info on voltage, current, state, and temperature for each motor.
+
+### ROS Topics
+
+| Topic Name           | Direction  | Message Type                         | Purpose |
+|----------------------|------------|---------------------------------------|---------|
+| `gamepad_input_drive`| Subscribe  | `msg_srv_interface/msg/GamePadInput`  | Receives controller input for driving. |
+| `drive_motors_info`  | Publish    | `msg_srv_interface/msg/DriveMotorDiagnostic`| Broadcasts motor diagnostic info (voltage, current, state, and temperature). |
+
+# Legacy Scripts
+
 ## `drive_control_node.py` 
-This script defines the **`drive_control_node`** ROS2 node, which processes `gamepad_input_drive` messages and converts them into wheel speed and steering angle commands for the rover. It also manages control modes, gear shifting, and fault acknowledgement. It publishes the speeds to the **drive_speed_input** ros topic and wheel angles to `drive_steering_input`
+This script defines the **`drive_control_node`** ROS2 node, which processes `gamepad_input_drive` messages and converts them into wheel speed and steering angle commands for the rover. It also manages control modes, gear shifting, and fault acknowledgement. It publishes the speeds to the **drive_speed_input** ros topic and wheel angles to `drive_steering_input`.
 
 ### ROS Topics
 
@@ -100,7 +112,7 @@ This script defines the **`drive_control_node`** ROS2 node, which processes `gam
 
 
 ## `drive_firmware_node.py` 
-This node akes the wheel speeds from the **drive_speed_input** ROS topic and converts it to instructions the firmware can understand. It calls the functions in driveCANCommunication.py, which send specific messages to the CAN buses. It handles receiving drive commands, broadcasting them over CAN, and collecting motor diagnostics for (`Voltage`, `Current`, `State`, `Temperature`) for each wheels. Talk to electrical for more details on this.
+This node takes the wheel speeds from the **drive_speed_input** ROS topic and converts it to instructions the firmware can understand. It calls the functions in driveCANCommunication.py, which send specific messages to the CAN buses. It handles receiving drive commands, broadcasting them over CAN, and collecting motor diagnostics for (`Voltage`, `Current`, `State`, `Temperature`) for each wheels. Talk to electrical for more details on this.
 
 ### ROS Topics
 
