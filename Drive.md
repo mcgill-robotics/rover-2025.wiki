@@ -18,19 +18,21 @@ To confirm that this is working, you can check for input by echoing the `gamepad
 
 The control schema relies on a geared speed system where the rover will decelerate to 0 when receiving no input. It has two steering modes: tank and dynamic. Here is the full schema mapped:
 
+### Universal Buttons
+
 Triangle -> switch between standard and tank control schemas
+
+Left Trigger (L2) -> gear down (decrease max speed)
+
+Right Trigger (R2) -> gear up (increase max speed)
+
+Square -> acknowledge faults (if the rover ever stops responding, hit this!)
 
 ### Standard Schema
 
 X -> accelerate forward
 
 O -> accelerate backward
-
-Square -> acknowledge faults (if the rover ever stops responding, hit this!)
-
-Left Trigger (L2) -> gear down (decrease max speed)
-
-Right Trigger (R2) -> gear up (increase max speed)
 
 Left Shoulder Button (L1) -> tank turn left
 
@@ -40,11 +42,9 @@ Left Analog Stick -> dynamic steer (point wheels in direction stick points)
 
 ### Tank Control Schema
 
-Square -> acknowledge faults (if the rover ever stops responding, hit this!)
+Left Analog Stick Up/Down -> control speed of left wheels
 
-Left Analog Stick -> control speed of left wheels
-
-Right Analog Stick -> control speed of right wheels
+Right Analog Stick Up/Down -> control speed of right wheels
 
 # Gamepad Input Message Format
 
