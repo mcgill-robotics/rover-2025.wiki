@@ -7,7 +7,7 @@
 * If you're unfamiliar with Git, check out [Git Beginner Information](https://www.w3schools.com/git/)
 * If you're unfamiliar with Github, check out the [Github Beginner Information](https://docs.github.com/en/get-started/start-your-journey/hello-world)
 * Very useful YouTube video: [Git and GitHub for Beginners](https://youtu.be/RGOj5yH7evk?si=9JfCiIo0n1kdF9rL)
-* Check out the [Project Backlog](https://github.com/orgs/mcgill-robotics/projects/53/views/1)
+* Check out the [Project Backlog](https://github.com/orgs/mcgill-robotics/projects/75/views/1)
 * Check out some closed Pull Requests to see how we do code reviews
 ## Software Development Practices
 * Check out the debug log here in the wiki
