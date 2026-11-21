@@ -1,7 +1,7 @@
 ## Caution: Out of Date!
 Everything under the next heading is old and AI-generated. Take it with a large helping of salt. 
 To actually run, use:
-`python3 central_backend.py` on the Jetson & `npm run dev` on the base station computer
+`python3 central_backend.py` & `python3 jeton_server.py` on the Jetson & `npm run dev` on the base station computer
 
 # Robot Controller UI
 
