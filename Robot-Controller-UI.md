@@ -1,3 +1,9 @@
+## Caution: Out of Date!
+Everything under the next heading is old and AI-generated. Take it with a large helping of salt. 
+To actually run, use:
+`python3 central_backend.py` on the Jetson
+`npm run dev` on the base station computer
+
 # Robot Controller UI
 
 A Next.js-based web interface for controlling and monitoring the Mars Rover's teleoperation systems. This UI provides real-time data visualization, motor diagnostics, and system control capabilities.
