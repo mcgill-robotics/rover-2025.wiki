@@ -6,7 +6,7 @@ Old Jetson Username: `rover`
 
 New Jetson IP Address (Ethernet Port): `192.168.1.67`
 
-New Jetson Username: `mcgillrobotics`
+New Jetson Username: `mcgill-robotics`
 
 
 Jetson Password: `mcgillrobotics`
